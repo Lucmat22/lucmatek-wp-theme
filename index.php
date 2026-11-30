@@ -1,7 +1,5 @@
 <?php
-/**
- * Main landing template for the Lucmatek WordPress theme.
- */
+
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>

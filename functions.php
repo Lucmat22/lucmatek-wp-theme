@@ -1,7 +1,7 @@
 ﻿<?php
-/**
- * Theme setup and assets.
- */
+
+
+
 
 if (!defined('ABSPATH')) {
     exit;
@@ -286,9 +286,9 @@ function lucmatek_clean_text_field($value, $max_length = 500) {
     return substr($value, 0, $max_length);
 }
 
-/**
- * Build the branded HTML email wrapper.
- */
+
+
+
 function lucmatek_email_wrap($inner_html, $preview_text = '') {
     $logo_url  = esc_url(get_template_directory_uri() . '/assets/sublogo.png');
     $year      = date('Y');
@@ -479,7 +479,6 @@ function lucmatek_contact_handler() {
     $esc_message = nl2br(esc_html($message ?: '—'));
     $date_str    = wp_date('j M Y, H:i');
 
-    // --- Internal notification email (to recepcion@) ---
     $label_style  = 'display:block;margin:0 0 2px;font-size:11px;font-weight:700;color:#8a9bb0;text-transform:uppercase;letter-spacing:0.06em;';
     $value_style  = 'margin:0 0 16px;font-size:15px;color:#0b1c2d;line-height:1.5;';
     $card_style   = 'background:#f7fafc;border:1px solid #e4ebf2;border-radius:8px;padding:22px 24px;';
@@ -526,7 +525,6 @@ HTML;
 
     $sent = wp_mail($to, $subject, $body, $headers);
 
-    // --- Client confirmation email ---
     if ($email) {
         $client_body = <<<HTML
 <h2 style="margin:0 0 6px;font-size:20px;color:#0b1c2d;font-weight:700;">Hola {$esc_name},</h2>
